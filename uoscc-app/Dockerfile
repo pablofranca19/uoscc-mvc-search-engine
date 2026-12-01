@@ -21,7 +21,7 @@ RUN composer dump-autoload --no-dev --optimize --no-interaction --ignore-platfor
 FROM php:8.3-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        libicu-dev libzip-dev libonig-dev libpng-dev unzip \
+        libicu-dev libzip-dev libonig-dev libpng-dev unzip ca-certificates \
     && docker-php-ext-install pdo_mysql mbstring bcmath intl zip opcache \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
